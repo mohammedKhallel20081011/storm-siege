@@ -1,0 +1,72 @@
+; StormSiege - حصار العاصفة
+; Godot 4.3+ project — Android arm64, Mobile renderer, full Arabic RTL UI
+
+config_version=5
+
+[application]
+
+config/name="حصار العاصفة"
+config/description="اصمد في الخط. اكسر الحصار."
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
+
+[android]
+
+config/orientation=1
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
+driver/mix_rate=44100
+
+[autoload]
+
+GameState="*res://scripts/autoload/game_state.gd"
+AudioMan="*res://scripts/autoload/audio_manager.gd"
+NetMan="*res://scripts/autoload/net_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[gui]
+
+theme/default_font_multichannel_signed_distance_field=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+pointing/emulate_mouse_from_touch=false
+
+[internationalization]
+
+locale/fallback="ar"
+
+[physics]
+
+3d/default_gravity=18.0
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.62, 0.66, 0.72, 1)
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+
+[input]
+
+move_forward={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":87)]}
+move_back={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":83)]}
+move_left={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":65)]}
+move_right={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":68)]}
+jump={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":32)]}
+fire={"deadzone": 0.2, "events": [Object(InputEventMouseButton,"button_index":1)]}
+reload={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":82)]}
